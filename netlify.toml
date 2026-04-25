@@ -1,0 +1,19 @@
+# Netlify configuration for Angular Application
+[build]
+  # Build command
+  command = "npm run build"
+  
+  # Directory where the built files will be located
+  # Modern Angular (v17+) outputs to dist/<project-name>/browser
+  publish = "dist/dynamic-catalog/browser"
+
+[build.environment]
+  # Ensure Node.js version is compatible
+  NODE_VERSION = "20"
+
+# Handle Single Page Application (SPA) routing
+# This ensures that deep links (e.g. /item/5) don't 404 on refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
