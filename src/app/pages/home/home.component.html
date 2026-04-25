@@ -1,0 +1,60 @@
+<div class="home-container page-container">
+  <!-- Clean Hero Section -->
+  <header class="hero" appScrollReveal>
+    <p class="hero-label">PREMIUM COLLECTIONS</p>
+    <h1 class="hero-title">Discover Products</h1>
+    <p class="hero-subtitle">Curated items from top global brands, uniquely for you.</p>
+  </header>
+
+  <!-- Filter Only (Search is in Header) -->
+  <div class="controls" appScrollReveal>
+    <div class="filter-count">
+      Showing <strong>{{filteredStats.items}}</strong> products in <strong>{{filteredStats.categories}}</strong> categories
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">Sort by:</span>
+      <select 
+        class="category-select" 
+        [(ngModel)]="selectedCategory"
+        (change)="applyFilters()"
+      >
+        <option value="">All Categories</option>
+        @for (cat of categories; track cat) {
+          <option [value]="cat">{{cat}}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading) {
+    <div class="skeleton-grid">
+      @for (i of [1,2,3,4,5,6,7,8]; track i) {
+        <app-skeleton-card></app-skeleton-card>
+      }
+    </div>
+  } @else if (hasError) {
+    <div class="error-card" appScrollReveal>
+      <p>⚠️ Failed to load catalog. Please try again later.</p>
+    </div>
+  } @else {
+    <!-- Category Sections -->
+    <div class="catalog-sections">
+      @for (entry of groupedItems | keyvalue; track entry.key) {
+        <app-category-section 
+          [categoryName]="entry.key" 
+          [items]="entry.value"
+          [indexMap]="indexMap"
+          appScrollReveal
+        ></app-category-section>
+      }
+
+      @if (groupedItems.size === 0) {
+        <div class="empty-state" appScrollReveal>
+          <p>No items found matching your search. Try adjusting the keywords or category.</p>
+        </div>
+      }
+    </div>
+  }
+</div>

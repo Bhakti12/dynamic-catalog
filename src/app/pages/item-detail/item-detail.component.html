@@ -1,0 +1,56 @@
+<div class="detail-container page-container">
+  <a routerLink="/" class="back-link" appScrollReveal>
+    <span class="icon">←</span> Back to Catalog
+  </a>
+
+  @if (isLoading) {
+    <div class="skeleton-detail">
+      <div class="skeleton-image skeleton"></div>
+      <div class="skeleton-content">
+        <div class="skeleton-badge skeleton"></div>
+        <div class="skeleton-title skeleton"></div>
+        <div class="skeleton-props">
+          <div class="skeleton-prop skeleton" *ngFor="let i of [1,2,3,4]"></div>
+        </div>
+      </div>
+    </div>
+  } @else if (notFound) {
+    <div class="not-found" appScrollReveal>
+      <h2>Product Not Found</h2>
+      <p>The items you're looking for doesn't exist.</p>
+      <a routerLink="/" class="btn-primary">Return Home</a>
+    </div>
+  } @else if (item) {
+    <div class="detail-card" appScrollReveal>
+      <div class="image-section">
+        <img 
+          [src]="item.image" 
+          [alt]="item.itemname" 
+          class="detail-image"
+          (error)="onImageError($event)"
+        >
+      </div>
+
+      <div class="info-section">
+        <span class="detail-category">{{item.category}}</span>
+        <h1 class="detail-title">{{item.itemname}}</h1>
+
+        <div class="props-container">
+          <h3>Specifications</h3>
+          <div class="props-grid">
+            @for (prop of item.itemprops; track prop.label) {
+              <div class="prop-card">
+                <span class="prop-label">{{prop.label}}</span>
+                <span class="prop-value">{{prop.value}}</span>
+              </div>
+            }
+          </div>
+          
+          @if (item.itemprops.length === 0) {
+            <p class="no-props">No specific properties available for this item.</p>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

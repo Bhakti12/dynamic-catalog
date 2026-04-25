@@ -1,0 +1,4 @@
+.main-content {
+  margin-top: 80px; /* Offset for sticky header */
+  min-height: calc(100vh - 80px);
+}

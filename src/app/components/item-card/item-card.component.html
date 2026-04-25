@@ -1,0 +1,16 @@
+<a class="item-card" [routerLink]="['/item', itemIndex]">
+  <div class="card-image-wrapper">
+    <img
+      [src]="item.image"
+      [alt]="item.itemname"
+      class="card-image"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+    <div class="card-overlay"></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title">{{ item.itemname }}</h3>
+    <span class="card-category">{{ item.category }}</span>
+  </div>
+</a>

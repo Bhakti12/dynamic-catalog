@@ -1,0 +1,29 @@
+<header class="header" [ngClass]="{ 'scrolled': isScrolled }">
+  <div class="header-container">
+    <!-- Logo Left -->
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">C</span>
+      <span class="logo-text">Catalog<span class="accent">Space</span></span>
+    </a>
+    
+    <!-- Search Center -->
+    <div class="search-container">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          placeholder="Search for products, categories and more..." 
+          [(ngModel)]="query" 
+          (input)="onSearch(query())"
+        >
+      </div>
+    </div>
+
+    <!-- Actions Right -->
+    <nav class="nav">
+      <!-- Removed Home link as requested -->
+      <div class="user-action">
+      </div>
+    </nav>
+  </div>
+</header>
